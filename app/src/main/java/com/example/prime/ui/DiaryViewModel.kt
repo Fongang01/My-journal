@@ -6,6 +6,7 @@ import androidx.lifecycle.*
 import com.example.prime.data.DiaryDatabase
 import com.example.prime.data.DiaryEntry
 import kotlinx.coroutines.launch
+import java.util.*
 
 class DiaryViewModel(application: Application) : AndroidViewModel(application) {
     private val dao = DiaryDatabase.getDatabase(application).diaryDao()
@@ -34,8 +35,24 @@ class DiaryViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun getEntriesForDate(timestamp: Long): LiveData<List<DiaryEntry>> {
-        val startOfDay = timestamp - (timestamp % (24 * 60 * 60 * 1000))
-        val endOfDay = startOfDay + (24 * 60 * 60 * 1000)
-        return dao.getEntriesForDate(currentUserId, startOfDay, endOfDay)
+        // Use a more robust way to get start and end of day in local timezone
+        val calendar = Calendar.getInstance()
+        calendar.timeInMillis = timestamp
+        
+        val year = calendar.get(Calendar.YEAR)
+        val month = calendar.get(Calendar.MONTH)
+        val day = calendar.get(Calendar.DAY_OF_MONTH)
+        
+        val startCal = Calendar.getInstance()
+        startCal.set(year, month, day, 0, 0, 0)
+        startCal.set(Calendar.MILLISECOND, 0)
+        val startOfDay = startCal.timeInMillis
+        
+        val endCal = Calendar.getInstance()
+        endCal.set(year, month, day, 23, 59, 59)
+        endCal.set(Calendar.MILLISECOND, 999)
+        val endOfDate = endCal.timeInMillis
+        
+        return dao.getEntriesForDate(currentUserId, startOfDay, endOfDate)
     }
 }

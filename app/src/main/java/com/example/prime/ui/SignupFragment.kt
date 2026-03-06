@@ -44,17 +44,12 @@ class SignupFragment : Fragment() {
                     putString("user_name", name)
                     putString("user_email", email)
                     // In a real app, never store passwords in plain text!
-                    putString("password_$email", password) 
+                    putString("password_$email", password)
+                    putBoolean("is_logged_in", true)
                     apply()
                 }
 
                 Toast.makeText(requireContext(), "Account created successfully", Toast.LENGTH_SHORT).show()
-                // Auto login after signup
-                with(sharedPref.edit()) {
-                    putString("current_user_email", email)
-                    putBoolean("is_logged_in", true)
-                    apply()
-                }
                 findNavController().navigate(R.id.action_signupFragment_to_mainContainer)
             } else {
                 Toast.makeText(requireContext(), "Please fill all fields (Password min 4 chars)", Toast.LENGTH_SHORT).show()

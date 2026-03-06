@@ -7,8 +7,10 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.prime.R
 import com.example.prime.databinding.FragmentCalendarBinding
+import java.text.SimpleDateFormat
 import java.util.*
 
 class CalendarFragment : Fragment() {
@@ -32,22 +34,48 @@ class CalendarFragment : Fragment() {
             val bundle = Bundle().apply { putInt("entryId", entry.id) }
             findNavController().navigate(R.id.action_mainContainer_to_writeEntryFragment, bundle)
         }
-        binding.rvDateEntries.adapter = adapter
+        
+        binding.rvDateEntries.apply {
+            this.adapter = adapter
+            layoutManager = LinearLayoutManager(requireContext())
+        }
 
         binding.calendarView.setOnDateChangeListener { _, year, month, dayOfMonth ->
             val calendar = Calendar.getInstance()
-            calendar.set(year, month, dayOfMonth)
+            calendar.set(year, month, dayOfMonth, 0, 0, 0)
+            calendar.set(Calendar.MILLISECOND, 0)
             val timestamp = calendar.timeInMillis
             
-            viewModel.getEntriesForDate(timestamp).observe(viewLifecycleOwner) { entries ->
-                adapter.submitList(entries)
-            }
+            updateEntriesForDate(timestamp, adapter)
         }
 
         // Initialize with today's entries
-        val today = System.currentTimeMillis()
-        viewModel.getEntriesForDate(today).observe(viewLifecycleOwner) { entries ->
+        val today = Calendar.getInstance()
+        today.set(Calendar.HOUR_OF_DAY, 0)
+        today.set(Calendar.MINUTE, 0)
+        today.set(Calendar.SECOND, 0)
+        today.set(Calendar.MILLISECOND, 0)
+        
+        updateEntriesForDate(today.timeInMillis, adapter)
+        binding.calendarView.date = today.timeInMillis
+    }
+
+    private fun updateEntriesForDate(timestamp: Long, adapter: EntryAdapter) {
+        val dateFormat = SimpleDateFormat("MMMM d, yyyy", Locale.getDefault())
+        binding.tvDateSelected.text = "Entries for ${dateFormat.format(Date(timestamp))}"
+        
+        // Remove previous observers to prevent duplicate updates
+        viewModel.getEntriesForDate(timestamp).removeObservers(viewLifecycleOwner)
+        
+        viewModel.getEntriesForDate(timestamp).observe(viewLifecycleOwner) { entries ->
             adapter.submitList(entries)
+            if (entries.isNullOrEmpty()) {
+                binding.tvNoEntries.visibility = View.VISIBLE
+                binding.rvDateEntries.visibility = View.GONE
+            } else {
+                binding.tvNoEntries.visibility = View.GONE
+                binding.rvDateEntries.visibility = View.VISIBLE
+            }
         }
     }
 
