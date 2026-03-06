@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark Mode Colors -->
+    <color name="primaryColor">#D0BCFF</color>
+    <color name="primaryLightColor">#4F378B</color>
+    <color name="secondaryColor">#CCC2DC</color>
+    <color name="secondaryLightColor">#4A4458</color>
+    <color name="backgroundColor">#1C1B1F</color>
+    <color name="surfaceColor">#1C1B1F</color>
+    <color name="errorColor">#F2B8B5</color>
+
+    <!-- Gradient for Bottom Nav Dark -->
+    <color name="navBarGradientStart">#311B92</color> <!-- Darker purple for dark mode -->
+    <color name="navBarGradientEnd">#1C1B1F</color>
+</resources>

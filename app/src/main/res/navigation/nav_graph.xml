@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.prime.ui.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_loginFragment_to_mainContainer"
+            app:destination="@id/mainContainerFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_loginFragment_to_signupFragment"
+            app:destination="@id/signupFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/signupFragment"
+        android:name="com.example.prime.ui.SignupFragment"
+        android:label="Sign Up"
+        tools:layout="@layout/fragment_signup">
+        <action
+            android:id="@+id/action_signupFragment_to_mainContainer"
+            app:destination="@id/mainContainerFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/mainContainerFragment"
+        android:name="com.example.prime.ui.MainContainerFragment"
+        android:label="Main"
+        tools:layout="@layout/fragment_main_container">
+        <action
+            android:id="@+id/action_mainContainer_to_profileFragment"
+            app:destination="@id/profileFragment" />
+        <action
+            android:id="@+id/action_mainContainer_to_writeEntryFragment"
+            app:destination="@id/writeEntryFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/entryListFragment"
+        android:name="com.example.prime.ui.EntryListFragment"
+        android:label="Entries"
+        tools:layout="@layout/fragment_entry_list">
+        <action
+            android:id="@+id/action_entryListFragment_to_writeEntryFragment"
+            app:destination="@id/writeEntryFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.prime.ui.ProfileFragment"
+        android:label="Profile"
+        tools:layout="@layout/fragment_profile" />
+
+    <fragment
+        android:id="@+id/writeEntryFragment"
+        android:name="com.example.prime.ui.WriteEntryFragment"
+        android:label="Write Entry"
+        tools:layout="@layout/fragment_write_entry" />
+
+</navigation>

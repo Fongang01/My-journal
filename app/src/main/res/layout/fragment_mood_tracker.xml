@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@color/backgroundColor"
+    android:gravity="center_horizontal">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Mood Tracker"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="@color/primaryColor"
+        android:layout_marginBottom="32dp"/>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="1dp"
+        app:strokeColor="@color/secondaryLightColor"
+        app:cardBackgroundColor="@color/surfaceColor">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                android:id="@+id/tvMoodStats"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Your mood summary will appear here."
+                android:textSize="18sp"
+                android:textColor="@color/secondaryColor"
+                android:gravity="center"
+                android:lineSpacingExtra="4sp"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Mood Distribution"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:layout_marginBottom="16dp"/>
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/pbHappy"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:trackThickness="12dp"
+        app:trackCornerRadius="6dp"
+        android:progress="0"
+        app:indicatorColor="#4CAF50"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Happy 😊"
+        android:textSize="14sp"
+        android:layout_marginBottom="16dp"/>
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/pbNeutral"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:trackThickness="12dp"
+        app:trackCornerRadius="6dp"
+        android:progress="0"
+        app:indicatorColor="#FFC107"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Neutral 😐"
+        android:textSize="14sp"
+        android:layout_marginBottom="16dp"/>
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/pbSad"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:trackThickness="12dp"
+        app:trackCornerRadius="6dp"
+        android:progress="0"
+        app:indicatorColor="#F44336"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Sad 😢"
+        android:textSize="14sp"/>
+
+</LinearLayout>
